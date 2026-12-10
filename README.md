@@ -21,12 +21,12 @@ It signs tokens with the [PHP SDK](https://github.com/purple-computer/purpleume-
 ## Use it
 
 1. In the [dashboard](https://dashboard.purpleume.com/), create a project and an API key in it. Copy the key's secret (`pum_sk_...`); it is shown only once.
-2. In WordPress (6.7 or later, on PHP 8.3 or later with the `sodium` extension), go to **Plugins → Add New Plugin**, search for **purpleUMe**, install it and activate it.
+2. In WordPress (6.7 or later, on PHP 8.3 or later), go to **Plugins → Add New Plugin**, search for **purpleUMe**, install it and activate it.
 3. Go to **Settings → purpleUMe**, paste the secret and click **Save Changes**. The other settings can stay as they are: administrators, editors and authors publish their camera and microphone, contributors and subscribers watch, moderation is on.
 4. Create a page, add the **purpleUMe Video Room** block (or the shortcode `[purpleume_room room="lobby"]`) and publish it.
 5. Open the page in a normal window and in a private window, logged in as two different users, and click **Join** in both. Use headphones or mute the speakers, or the two windows will feed back.
 
-On RHEL, AlmaLinux, Rocky Linux and other distributions of that family, install `php-sodium` from [EPEL](https://docs.fedoraproject.org/en-US/epel/).
+The PHP `sodium` extension makes signing tokens faster; without it, the plugin uses the copy of sodium_compat that comes with WordPress. On RHEL, AlmaLinux, Rocky Linux and other distributions of that family, `php-sodium` is in [EPEL](https://docs.fedoraproject.org/en-US/epel/).
 
 ## Build it from source
 
@@ -98,7 +98,7 @@ With `WP_DEBUG` and `WP_DEBUG_LOG` on, `moderation.flagged`, `moderation.paused`
 
 | What you see | What to do |
 | --- | --- |
-| The plugin will not activate, or says it needs a newer PHP | Use PHP 8.3 or later with the `sodium` extension (from EPEL on RHEL and AlmaLinux) |
+| The plugin will not activate, or says it needs a newer PHP | Use PHP 8.3 or later |
 | `The purpleUMe plugin is missing its libraries` | You copied the folder from this repository. Install the plugin from WordPress.org, or the zip that `bin/build-zip.sh` makes |
 | `Add your API key in Settings → purpleUMe` | Paste the key's secret in the settings and save |
 | `That is not an API key secret` | Paste the complete secret, starting with `pum_sk_` |

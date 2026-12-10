@@ -87,7 +87,7 @@ The plugin is licensed under the Apache License 2.0, which is compatible with ve
 
 == Screenshots ==
 
-1. A room on a page, with the call controls.
+1. A room on a page. Logged-in users click Join; the roles that only watch see Watch.
 2. The block in the editor.
 3. Settings → purpleUMe: the API key, who may do what, moderation and webhooks.
 
