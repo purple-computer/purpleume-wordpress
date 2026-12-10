@@ -1,5 +1,5 @@
 === purpleUMe ===
-Contributors: purplecomputer
+Contributors: purpleume
 Tags: video, video call, webrtc, live streaming, moderation
 Requires at least: 6.7
 Tested up to: 7.2
