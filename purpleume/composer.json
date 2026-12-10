@@ -1,0 +1,52 @@
+{
+    "name": "purpleume/wordpress-plugin",
+    "description": "The purpleUMe WordPress plugin: video rooms on your pages, with a shortcode and a block.",
+    "type": "wordpress-plugin",
+    "license": "Apache-2.0",
+    "require": {
+        "php": ">=8.3",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-sodium": "*",
+        "purpleume/purpleume": "0.1.0-beta.1"
+    },
+    "require-dev": {
+        "brianhenryie/strauss": "0.28.1",
+        "phpstan/phpstan": "2.4.0",
+        "szepeviktor/phpstan-wordpress": "v2.0.4"
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true,
+    "scripts": {
+        "prefix-namespaces": [
+            "strauss"
+        ],
+        "post-install-cmd": [
+            "@prefix-namespaces"
+        ],
+        "post-update-cmd": [
+            "@prefix-namespaces"
+        ]
+    },
+    "extra": {
+        "strauss": {
+            "target_directory": "vendor-prefixed",
+            "namespace_prefix": "PurpleumeWP\\Vendor\\",
+            "classmap_prefix": "PurpleumeWP_Vendor_",
+            "constant_prefix": "PURPLEUMEWP_VENDOR_",
+            "packages": [
+                "purpleume/purpleume"
+            ],
+            "update_call_sites": false,
+            "delete_vendor_packages": false,
+            "include_modified_date": false,
+            "include_author": false
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "allow-plugins": false
+    }
+}

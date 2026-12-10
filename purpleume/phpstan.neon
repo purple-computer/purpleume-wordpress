@@ -1,0 +1,15 @@
+# composer install (with the dev tools; it also writes vendor-prefixed/), then:
+# vendor/bin/phpstan analyse
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+    level: 8
+    paths:
+        - purpleume.php
+        - uninstall.php
+        - includes
+        - block
+    bootstrapFiles:
+        - vendor-prefixed/autoload.php
+    scanFiles:
+        - vendor-prefixed/purpleume/purpleume/src/functions.php

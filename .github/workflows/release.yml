@@ -1,0 +1,46 @@
+# Push a tag v<version> to release: the zip goes to WordPress.org (SVN trunk,
+# tags/<version> and the directory page's assets) and to a GitHub release.
+# Needs the secrets SVN_USERNAME and SVN_PASSWORD of a WordPress.org account
+# that is a committer of the plugin.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    environment: wordpress-org
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: sodium, zip, curl
+          tools: composer:v2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: The tag, the plugin header, the VERSION constant and the readme agree
+        run: bash bin/check-version.sh "${GITHUB_REF_NAME#v}"
+      - run: bash ci.sh
+      - uses: wordpress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: build/purpleume
+          slug: purpleume
+      - uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: purpleume
+          BUILD_DIR: build/purpleume
+          ASSETS_DIR: .wordpress-org
+          VERSION: ${{ github.ref_name }}
+      - name: GitHub release with the same zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" build/purpleume.zip --title "$GITHUB_REF_NAME" --notes "https://wordpress.org/plugins/purpleume/#developers"
