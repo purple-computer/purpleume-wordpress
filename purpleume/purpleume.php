@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       purpleUMe
  * Plugin URI:        https://wordpress.org/plugins/purpleume/
- * Description:       Video rooms on your pages, with a block or a shortcode. Logged-in users join; the roles you choose publish their camera and microphone, the others watch. purpleUMe checks every camera and blurs or hides what its moderation flags.
+ * Description:       Video rooms on your pages, with a block or a shortcode. Logged-in users join; the roles you choose publish their camera and microphone, the others watch. With moderation on, purpleUMe checks each published camera and blurs or hides what it flags.
  * Version:           0.1.0
  * Requires at least: 6.7
  * Requires PHP:      8.3

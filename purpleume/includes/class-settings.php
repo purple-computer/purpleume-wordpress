@@ -270,9 +270,9 @@ final class Settings {
 						<td>
 							<label>
 								<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[moderation]" value="1" <?php checked( $options['moderation'] ); ?>>
-								<?php esc_html_e( 'Check every camera and blur or hide what moderation flags', 'purpleume' ); ?>
+								<?php esc_html_e( 'Check each published camera and blur or hide what moderation flags', 'purpleume' ); ?>
 							</label>
-							<p class="description"><?php esc_html_e( 'Turning it off takes effect only if your project allows tokens to override moderation.', 'purpleume' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Turning it off takes effect only if your project allows tokens to override moderation. On the Free plan, moderation pauses when the account uses up its monthly moderation minutes or free allowance, and the tiles say that the video is not checked.', 'purpleume' ); ?></p>
 						</td>
 					</tr>
 					<tr>

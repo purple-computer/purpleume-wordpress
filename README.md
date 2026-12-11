@@ -1,6 +1,6 @@
 # purpleUMe for WordPress
 
-The purpleUMe WordPress plugin puts a video room on any page, with a block or a shortcode. Logged-in users join; the roles you choose publish their camera and microphone, the others watch. Visitors who are not logged in see a link to log in. purpleUMe checks every camera and blurs or hides what its moderation flags.
+The purpleUMe WordPress plugin puts a video room on any page, with a block or a shortcode. Logged-in users join; the roles you choose publish their camera and microphone, the others watch. Visitors who are not logged in see a link to log in. With moderation on, purpleUMe checks each published camera and blurs or hides what it flags (on the Free plan, moderation can pause; see [Before you use it on a busy site](#before-you-use-it-on-a-busy-site)).
 
 **Install it from the WordPress plugin directory: [wordpress.org/plugins/purpleume](https://wordpress.org/plugins/purpleume/).** This repository is its source. Releases are built here and deployed to WordPress.org from a tag.
 

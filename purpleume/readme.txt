@@ -8,7 +8,7 @@ Stable tag: 0.1.0
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
-Video rooms on your pages, with a block or a shortcode. Moderation checks every camera and blurs or hides what it flags.
+Video rooms on your pages, with a block or a shortcode. With moderation on, purpleUMe checks each published camera and blurs or hides what it flags.
 
 == Description ==
 
@@ -16,7 +16,7 @@ Put a video room on any page with the **purpleUMe Video Room** block or the shor
 
 * **Logged-in users join.** Visitors who are not logged in see a link to the login page.
 * **You choose who appears on camera.** For each role, choose camera and microphone, watch only, or cannot join. By default administrators, editors and authors publish their camera and microphone, and everyone else watches.
-* **Moderation.** purpleUMe checks every camera. When it flags a video, the video is blurred or hidden for everyone watching, and the tile says so.
+* **Moderation.** With moderation on (the default), purpleUMe checks each published camera. When it flags a video, the video is blurred or hidden for everyone watching, and the tile says so. On the Free plan, moderation pauses when the account uses up its monthly moderation minutes or free allowance; the tiles then say that the video is not checked (see the FAQ).
 * **Mute and camera off** for everyone in the room, and a status line that says when someone was muted by the host.
 * **Webhooks (optional).** purpleUMe tells your site when people join and leave and when moderation flags a video, as WordPress actions you can hook into.
 * **No CDN.** The browser SDK is bundled in the plugin and loaded only on pages with a room.
